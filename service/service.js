@@ -1,20 +1,15 @@
 const https = require('https');
 const Service = require('webos-service');
-const crypto = require('crypto');
 const { latestNosEpisodes } = require('./catalog');
 const { createArchiveLookup } = require('./archive');
+const { endpoint, resolverPrefix, defaultHeaders, nosHeaders } = require('./nos-api');
 
 const service = new Service('nl.kapoko.latestnews.service');
-const endpoint = 'https://api.nos.nl/smarttv/v3/broadcasts';
 
 function fetchText(url, headers, timeout = 15000) {
   return new Promise((resolve, reject) => {
     const request = https.get(url, {
-      headers: Object.assign({
-        Accept: 'application/json',
-        'User-Agent': 'Mozilla/5.0',
-        Referer: 'https://smarttv.nos.nl/webos/'
-      }, headers)
+      headers: Object.assign({}, defaultHeaders, headers)
     }, (response) => {
       let body = '';
       response.setEncoding('utf8');
@@ -44,13 +39,6 @@ async function fetchJson(url, headers, timeout) {
   }
 }
 
-function nosHeaders() {
-  const identity = `twc;${Math.floor(Date.now() / 1000)};core/LG;NA/webOS;nl.nos.app.tv/`;
-  return { 'X-NOS': crypto.createHash('md5')
-    .update('b8x9VqfZnCxcPg' + identity).digest('hex') +
-    Buffer.from(identity).toString('base64') };
-}
-
 const discoverArchive = createArchiveLookup((id) =>
   fetchJson(`${endpoint}/${id}?refresh=${Date.now()}`, nosHeaders(), 4000)
 );
@@ -68,7 +56,7 @@ service.register('playback', async (message) => {
     }
     const asset = broadcast.urls.find((url) => url.profile === 'hls_unencrypted');
     if (!asset || typeof asset.url !== 'string' ||
-        !asset.url.startsWith('https://resolver.streaming.api.nos.nl/stream?')) {
+        !asset.url.startsWith(resolverPrefix)) {
       throw new Error('Geen ondersteunde NOS-streamresolver gevonden.');
     }
     const body = await fetchText(`${asset.url}&callback=callback&type=jsonp`);

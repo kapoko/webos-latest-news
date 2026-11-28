@@ -39,6 +39,10 @@ function setup(statusCode = 200, responses) {
         this.register = (method, handler) => { methods[method] = handler; };
       };
       if (name === './catalog') return require('../service/catalog');
+      if (name === './nos-api') {
+        const api = require('../service/nos-api');
+        return { ...api, nosHeaders: () => api.nosHeaders(Clock.now()) };
+      }
       if (name === './archive') return {
         createArchiveLookup: () => async (broadcasts) => ({ broadcasts, incomplete: false })
       };
