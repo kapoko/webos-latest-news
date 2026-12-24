@@ -82,6 +82,23 @@ test('renders archived choices grouped by type', () => {
   ]);
 });
 
+test('puts the Achtuurjournaal group and its newest broadcast first when it aired most recently', () => {
+  const { requests, elements, document } = setup();
+  requests[0].onSuccess({ episodes: [
+    ...episodes,
+    { ...episodes[2], firstBroadcastDate: episodes[0].firstBroadcastDate + 3600 }
+  ] });
+
+  const headings = elements.episodes.querySelectorAll('.group-heading');
+  assert.deepEqual(headings.map((heading) => heading.textContent), [
+    'NOS Achtuurjournaal · 2 beschikbaar', 'NOS Journaal · 2 beschikbaar'
+  ]);
+  const [first] = choices(elements);
+  assert.match(first.children[0].textContent, /19:00/);
+  assert.equal(first.children[1].textContent, 'Nieuwste · NOS Achtuurjournaal');
+  assert.equal(document.activeElement, first);
+});
+
 test('native choices show durations and select their exact id without launching NOS', () => {
   const { requests, elements, window } = setup();
   requests[0].onSuccess({ episodes: [{
@@ -108,8 +125,10 @@ test('shows a clear empty ordinary Journaal group when NOS only supplies the 20:
   const { requests, elements } = setup();
   requests[0].onSuccess({ episodes: [episodes[2]] });
   assert.equal(choices(elements).length, 1);
-  assert.equal(elements.episodes.querySelectorAll('.group-heading')[0].textContent,
-    'NOS Journaal · 0 beschikbaar');
+  const headings = elements.episodes.querySelectorAll('.group-heading');
+  assert.deepEqual(headings.map((heading) => heading.textContent), [
+    'NOS Achtuurjournaal · 1 beschikbaar', 'NOS Journaal · 0 beschikbaar'
+  ]);
   assert.equal(elements.episodes.querySelectorAll('.group-empty').length, 1);
 });
 

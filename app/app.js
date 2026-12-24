@@ -107,12 +107,17 @@
       'nos-journaal': 'NOS Journaal',
       'nos-achtuurjournaal': 'NOS Achtuurjournaal'
     };
-    episodes.forEach((episode) => {
+    const newestFirst = episodes.slice().sort((a, b) => b.firstBroadcastDate - a.firstBroadcastDate);
+    newestFirst.forEach((episode) => {
       const type = episode.programType || episode.title;
       if (!groups.has(type)) return;
       if (groups.get(type).length < 3) groups.get(type).push(episode);
     });
-    groups.forEach((group, type) => {
+    const orderedGroups = Array.from(groups).sort(([, a], [, b]) => {
+      if (!a.length || !b.length) return b.length - a.length;
+      return b[0].firstBroadcastDate - a[0].firstBroadcastDate;
+    });
+    orderedGroups.forEach(([type, group]) => {
       const heading = document.createElement('h2');
       heading.className = 'group-heading';
       heading.textContent = `${names[type]} · ${group.length} beschikbaar`;
