@@ -7,17 +7,17 @@
       "iconUri": "https://raw.githubusercontent.com/kapoko/webos-latest-news/main/app/largeIcon.png",
       "manifest": {
         "id": "nl.kapoko.latestnews",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "type": "web",
         "title": "Laatste Journaal",
         "iconUri": "https://raw.githubusercontent.com/kapoko/webos-latest-news/main/app/largeIcon.png",
         "sourceUrl": "https://github.com/kapoko/webos-latest-news",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/kapoko/webos-latest-news/releases/download/v1.0.0/nl.kapoko.latestnews_1.0.0_all.ipk",
+        "ipkUrl": "https://github.com/kapoko/webos-latest-news/releases/download/v1.1.0/nl.kapoko.latestnews_1.1.0_all.ipk",
         "ipkHash": {
-          "sha256": "337f06ba8957c11b9735a06d4f02d71dfe77896e8f2d3ba91a24026757aa93f3"
+          "sha256": "d20a6e325d22fe759aab167582a5dfaf2ab496ab2c938fed1edd27b59b78c9d4"
         },
-        "ipkSize": 18112
+        "ipkSize": 18298
       }
     }
   ]
