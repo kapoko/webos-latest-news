@@ -4,6 +4,8 @@
 
 Quickly watch the latest NOS Journaal and or 20:00 edition on LG webOS. I wanted a quicker way to just watch the latest news, instead of navigating the NPO Start or NOS app.
 
+![Laatste Journaal home screen with the latest 20:00 edition selected](screenshot.png)
+
 ## Install with Homebrew Channel
 
 You need [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) already installed on your TV.
